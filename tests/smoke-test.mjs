@@ -294,9 +294,13 @@ check("④ 图标包在 span.dspfe-icon 里（裸 svg 会被 flex 拉伸 —— 
 checkTrue("④ CSS 给图标钉了 flex:none",
   first.css.includes(".dspfe-icon { flex: none;") && first.css.includes(".dspfe-entry > svg { flex: none; }"),
   "缺 flex:none");
-checkTrue("④ CSS 接管了 footer 入口行的并排（bridge-next 卸载后要补回来）",
-  first.css.includes('div[class$="_footArea"]') && first.css.includes("flex: 1 1 max-content;"),
-  "缺并排规则");
+checkTrue("④ CSS 接管了 footer 入口行的并排（兼容 DSH 0.2 与 0.3 data-slot-item 包装）",
+  first.css.includes('div[class$="_footArea"]')
+    && first.css.includes("[data-slot-item]")
+    && first.css.includes("flex: 1 1 0;")
+    && first.css.includes("width: auto;")
+    && first.css.includes('[data-sidebar-collapsed] div[class$="_footArea"] div[class$="_footerActions"]'),
+  "缺并排/折叠规则");
 const svgNode = findAll(buttons[0], (n) => n.type === "svg")[0];
 checkTrue("④ 图标 svg 的 width/height 必须是数字（React createElement 第二参传原始值 → props 恒为空对象 → width=\"[object Object]\" → SVG 回落 300×150；2026-10-16 实测翻车点）",
   !!svgNode && Number.isFinite(Number(svgNode.props.width)) && Number.isFinite(Number(svgNode.props.height)),
