@@ -1,7 +1,6 @@
 {
   "name": "dsh-pocket-footer-entry",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "把 dsh-pocket 的手机访问入口做成侧边栏底部的快捷按钮（跟「远程控制」同一行）",
   "main": "./lib/index.js",
@@ -36,6 +35,14 @@
     "lib/index.js",
     "lib/client.js",
     "cordis.patch.yml",
-    "README.md"
-  ]
+    "README.md",
+    "assets",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jipika/dsh-pocket-footer-entry.git"
+  },
+  "homepage": "https://github.com/jipika/dsh-pocket-footer-entry#readme"
 }
